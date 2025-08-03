@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced To-Do Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <header class="main-header">
+            <h1>Todo Dashboard</h1>
+            <div class="theme-switcher">
+                <input type="checkbox" id="theme-toggle">
+                <label for="theme-toggle" class="slider"></label>
+            </div>
+        </header>
+
+        <form id="task-form" class="task-form-container">
+            <input type="hidden" id="task-id-input">
+            <div class="form-row">
+                <input type="text" id="task-name-input" placeholder="Task Name" required>
+                <select id="priority-input">
+                    <option value="High">High Priority</option>
+                    <option value="Medium" selected>Medium Priority</option>
+                    <option value="Low">Low Priority</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <div class="date-input">
+                    <label for="start-date-input">Start Date</label>
+                    <input type="date" id="start-date-input" required>
+                </div>
+                <div class="date-input">
+                    <label for="due-date-input">Due Date</label>
+                    <input type="date" id="due-date-input" required>
+                </div>
+            </div>
+            <button type="submit" id="add-task-btn">Add Task</button>
+        </form>
+
+        <div class="task-controls">
+            <button id="sort-by-date-btn">Sort by Due Date 📅</button>
+        </div>
+
+        <div class="task-table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Task Name</th>
+                        <th>Start Date</th>
+                        <th>Due Date</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="task-table-body">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

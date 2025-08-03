@@ -1,0 +1,144 @@
+:root {
+    /* Light Theme */
+    --bg-gradient: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+    --container-bg: rgba(255, 255, 255, 0.4);
+    --text-color: #333;
+    --header-color: #1a2347;
+    --input-bg: rgba(255, 255, 255, 0.7);
+    --input-border: #ccc;
+    --button-bg: #3a7bd5;
+    --button-text: #fff;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --table-header-bg: rgba(255, 255, 255, 0.2);
+    --table-row-bg: rgba(255, 255, 255, 0.5);
+    --table-row-hover-bg: rgba(255, 255, 255, 0.8);
+    --slider-bg: #ccc;
+    --slider-knob: white;
+
+    --priority-high: #ff6b6b;
+    --priority-medium: #ffc93c;
+    --priority-low: #73e2a7;
+    --status-pending: #ffa726;
+    --status-completed: #4caf50;
+    --status-overdue: #f44336;
+}
+
+body.dark-mode {
+    /* Dark Theme */
+    --bg-gradient: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    --container-bg: rgba(0, 0, 0, 0.4);
+    --text-color: #e0e0e0;
+    --header-color: #fff;
+    --input-bg: rgba(0, 0, 0, 0.3);
+    --input-border: #444;
+    --button-bg: #007bff;
+    --button-text: #fff;
+    --shadow-color: rgba(0, 0, 0, 0.4);
+    --table-header-bg: rgba(0, 0, 0, 0.2);
+    --table-row-bg: rgba(0, 0, 0, 0.3);
+    --table-row-hover-bg: rgba(0, 0, 0, 0.5);
+    --slider-bg: #555;
+    --slider-knob: #007bff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-image: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 2rem;
+    transition: background-color 0.4s, color 0.4s;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    background: var(--container-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 var(--shadow-color);
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.main-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+.main-header h1 { color: var(--header-color); font-weight: 700; }
+.theme-switcher { position: relative; display: inline-block; width: 60px; height: 34px; }
+.theme-switcher input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--slider-bg); transition: .4s; border-radius: 34px; }
+.slider:before { position: absolute; content: ""; height: 26px; width: 26px; left: 4px; bottom: 4px; background-color: var(--slider-knob); transition: .4s; border-radius: 50%; }
+input:checked + .slider { background-color: #2196F3; }
+input:checked + .slider:before { transform: translateX(26px); }
+
+.task-form-container { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+.form-row { display: flex; gap: 1rem; }
+.form-row > * { flex: 1; }
+input[type="text"], input[type="date"], select {
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    color: var(--text-color);
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+}
+input::placeholder { color: var(--text-color); opacity: 0.7; }
+.date-input { display: flex; flex-direction: column; gap: 0.25rem; }
+.date-input label { font-size: 0.8rem; opacity: 0.8; }
+
+#add-task-btn {
+    padding: 0.75rem;
+    background: var(--button-bg);
+    color: var(--button-text);
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+#add-task-btn:hover { transform: translateY(-2px); }
+
+.task-controls { display: flex; justify-content: flex-end; margin-bottom: 1rem; }
+#sort-by-date-btn { padding: 0.5rem 1rem; background-color: var(--input-bg); border: 1px solid var(--input-border); color: var(--text-color); border-radius: 8px; cursor: pointer; transition: background-color 0.3s; }
+#sort-by-date-btn:hover { background-color: var(--table-row-hover-bg); }
+
+.task-table-container { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 1rem; text-align: left; border-bottom: 1px solid var(--input-border); }
+th { background-color: var(--table-header-bg); font-weight: 600; }
+tbody tr { background-color: var(--table-row-bg); transition: background-color 0.3s; }
+tbody tr:hover { background-color: var(--table-row-hover-bg); }
+
+.priority-badge, .status-badge { padding: 0.25rem 0.6rem; border-radius: 12px; font-size: 0.8rem; font-weight: 500; color: #fff; }
+.priority-High { background-color: var(--priority-high); }
+.priority-Medium { background-color: var(--priority-medium); }
+.priority-Low { background-color: var(--priority-low); }
+
+.status-Pending { background-color: var(--status-pending); }
+.status-Completed { background-color: var(--status-completed); }
+.status-Overdue { background-color: var(--status-overdue); }
+
+.action-btn { cursor: pointer; background: none; border: none; font-size: 1.2rem; margin: 0 0.25rem; color: var(--text-color); }
+.action-select { background: var(--input-bg); color: var(--text-color); border: 1px solid var(--input-border); border-radius: 5px; padding: 0.2rem; }
+
+/* Responsive Table */
+@media screen and (max-width: 768px) {
+    body { padding: 1rem; }
+    .container { padding: 1rem; }
+    table { border: 0; }
+    table thead { border: none; clip: rect(0 0 0 0); height: 1px; margin: -1px; overflow: hidden; padding: 0; position: absolute; width: 1px; }
+    table tr { display: block; margin-bottom: 1rem; border: 1px solid var(--input-border); border-radius: 10px; box-shadow: 0 2px 4px var(--shadow-color); }
+    table td { display: block; text-align: right; border-bottom: 1px dotted var(--input-border); }
+    table td:last-child { border-bottom: 0; }
+    table td::before { content: attr(data-label); float: left; font-weight: bold; text-transform: uppercase; }
+    .form-row { flex-direction: column; }
+}
